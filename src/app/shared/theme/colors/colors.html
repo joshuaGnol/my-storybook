@@ -1,0 +1,17 @@
+<div class="mb-6">
+  <input
+    type="text"
+    [ngModel]="searchTerm()"
+    (ngModelChange)="searchTerm.set($event)"
+    placeholder="Search by color name or code..."
+    class="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-indigo-500 focus:outline-none transition-colors"
+  />
+</div>
+
+<div class="grid grid-cols-3 gap-5">
+  @for(color of filteredColors(); track color.key) {
+  <app-color-item [colorName]="color.key" [colorHex]="color.value"></app-color-item>
+  } @empty {
+  <div class="col-span-3 text-center py-8 text-gray-500">No colors found</div>
+  }
+</div>

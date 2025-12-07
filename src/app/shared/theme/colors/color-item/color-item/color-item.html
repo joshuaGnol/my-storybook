@@ -1,0 +1,10 @@
+<div class="flex items-center p-4">
+  <div
+    class="w-24 h-24 rounded-xl shadow-lg border-2 border-gray-200 mr-4"
+    [style.background-color]="colorHex()"
+  ></div>
+  <div class="text-center cursor-pointer" (click)="copyColorCode()">
+    <div class="font-semibold text-sm text-gray-800">{{ colorName() }}</div>
+    <div class="text-xs text-gray-600 font-mono">{{ colorHex() }}</div>
+  </div>
+</div>
